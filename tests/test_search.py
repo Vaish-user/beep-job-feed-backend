@@ -143,3 +143,14 @@ def test_api_get_jobs_and_docs():
     docs = client.get("/docs")
     assert docs.status_code == 200
     assert "swagger-ui" in docs.text.lower()
+
+
+def test_api_root_redirects_to_docs():
+    client = TestClient(app)
+    res = client.get("/", follow_redirects=False)
+    assert res.status_code in (302, 307, 308)
+    assert res.headers["location"] == "/docs"
+
+    followed = client.get("/", follow_redirects=True)
+    assert followed.status_code == 200
+    assert "swagger-ui" in followed.text.lower()

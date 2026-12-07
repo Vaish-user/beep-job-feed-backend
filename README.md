@@ -31,3 +31,12 @@ Example:
 ```bash
 curl "http://127.0.0.1:8000/jobs?city=Pune&q=analyst"
 ```
+
+## Live Deployment
+
+Hosted on Render free tier (initial requests after inactivity may experience cold-start delays of ~30–60 seconds):
+
+- Base URL: https://beep-job-feed-backend-zr79.onrender.com
+- Swagger documentation: https://beep-job-feed-backend-zr79.onrender.com/docs
+- Fresher feed: https://beep-job-feed-backend-zr79.onrender.com/jobs
+- Example combined search: https://beep-job-feed-backend-zr79.onrender.com/jobs?city=Pune&q=analyst
